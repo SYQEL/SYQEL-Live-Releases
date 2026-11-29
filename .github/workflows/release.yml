@@ -160,6 +160,12 @@ jobs:
           {"bundle":{"windows":{"signCommand":"trusted-signing-cli -e https://eus.codesigning.azure.net/ -a SYQEL -c SYQEL %1"}}}
           EOF
 
+      # Licensing reads each build's release date (unix seconds, the release day at
+      # 00:00 UTC so both runners stamp the same value). See docs/RELEASING.md.
+      - name: Stamp the release date
+        shell: bash
+        run: echo "SYQEL_RELEASE_DATE=$(( $(date -u +%s) / 86400 * 86400 ))" >> "$GITHUB_ENV"
+
       - uses: tauri-apps/tauri-action@v0
         env:
           # create the GitHub Release on this repo
